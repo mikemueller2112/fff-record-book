@@ -313,7 +313,8 @@ sortable($('#alltime'), [
 
 /* ---------- records ---------- */
 (function(){
-  const reg = S.filter(s=>s.year<CUR);
+  const REGDONE = Math.max(0, ...D.weekly.filter(r=>r.year===CUR).map(r=>r.week)) >= 14;
+  const reg = S.filter(s=>s.year<CUR || REGDONE);
   const strk = S.filter(s=>s.year<CUR || s.strkW!=null);
   const live = (r,sign) => { if (r.year!==CUR) return false; const res = D.weekly.filter(q=>q.year===CUR&&q.team===r.team).sort((a,b)=>a.week-b.week).map(q=>q.win?1:q.tie?0:-1); let n=0; for (let i=res.length-1;i>=0&&res[i]===sign;i--) n++; return n===(sign>0?r.strkW:r.strkL); };
   const top=(arr,key,n=10,dir=-1)=>[...arr].sort((a,b)=>(a[key]-b[key])*dir).slice(0,n);

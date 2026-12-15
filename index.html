@@ -1167,7 +1167,9 @@ function renderH2H() {
 /* ---------- history: records ---------- */
 function renderRecords() {
   const wk = weekly; const gm = D.games.map(g=>({...g, margin:Math.abs(g.ap-g.bp), total:g.ap+g.bp, winner:g.ap>g.bp?g.a:g.b, loser:g.ap>g.bp?g.b:g.a, wp:Math.max(g.ap,g.bp), lp:Math.min(g.ap,g.bp)}));
-  const reg = seasons.filter(s=>s.year<CUR && s.regW!=null);
+  // season-total records count the current season once its regular season is complete
+  const REGDONE = LASTWK >= REGWEEKS;
+  const reg = seasons.filter(s=>(s.year<CUR || REGDONE) && s.regW!=null);
   // streaks include the season in progress; 'live' = the streak is still running as of the last scored week
   const strk = seasons.filter(s=>s.regW!=null && (s.year<CUR || s.strkW!=null));
   const live = (r,sign) => { if (r.year!==CUR) return false; const res = weekly.filter(q=>q.year===CUR&&q.team===r.team).sort((a,b)=>a.week-b.week).map(q=>q.win?1:q.tie?0:-1); let n=0; for (let i=res.length-1;i>=0&&res[i]===sign;i--) n++; return n===(sign>0?r.strkW:r.strkL); };
