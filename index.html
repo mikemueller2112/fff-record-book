@@ -1098,7 +1098,7 @@ function renderMatchup() {
   let wk = LINEUPS[`${m.year}-${m.week}`];
   if (!wk && m.year < CUR && !HISTP) { $('#mu-h').textContent = `${m.year} · Week ${m.week}`; $('#mu-sub').textContent=''; $('#mu-body').innerHTML = '<p class="muted">Loading lineups…</p>'; loadHist().then(()=>{ delete rendered.matchup; renderMatchup(); }); return; }
   if (!wk && m.year < CUR && HISTP) { HISTP.then(()=>{ if (LINEUPS[`${m.year}-${m.week}`] && !$('#mu-body').dataset.done) { $('#mu-body').dataset.done='1'; renderMatchup(); } }); }
-  wk = LINEUPS[`${m.year}-${m.week}`]; const a = wk && wk[m.team]; const g = weekly.find(r=>r.year===m.year&&r.week===m.week&&r.team===m.team);
+  wk = LINEUPS[`${m.year}-${m.week}`]; const a = wk && wk[m.team]; const g = wkRows(m.year, m.week).find(r=>r.team===m.team);
   $('#mu-h').textContent = `${m.year} · Week ${m.week}`;
   if (!a || !g) { $('#mu-sub').textContent = ''; $('#mu-body').innerHTML = `<p class="muted">No lineup detail is recorded for this game.</p>`; return; }
   delete $('#mu-body').dataset.done;
